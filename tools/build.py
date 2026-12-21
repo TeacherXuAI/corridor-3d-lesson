@@ -1,4 +1,4 @@
-"""Build both Skill ZIPs, the offline gallery and verified example archive (Python 3.9+)."""
+"""Build the universal Skill ZIP and offline template gallery (Python 3.9+)."""
 import argparse
 import base64
 import hashlib
@@ -33,10 +33,6 @@ def encode(data):
     return base64.b64encode(data).decode('ascii')
 
 
-CODEX_NOTE = "在 Codex 中从本技能目录定位资源。将演示和可编辑稿另存到当前项目交付目录，使用本地浏览器和可用的文稿工具复核。不要改写已安装的模板。"
-DOUBAO_NOTE = "在豆包教师工作台中从已上传技能定位资源。自行完成制作、内置网页试播和修订，将用户要求的文件作为可下载附件返回，保留模板原件。"
-
-
 def build(out, packs_only=False):
     out.mkdir(parents=True, exist_ok=True)
     md = read_bytes("SKILL.md").decode()
@@ -64,58 +60,24 @@ def build(out, packs_only=False):
     assert len(files) == len(set(files)) == 121
     for link in re.findall(r"\]\(([^)]+)\)", md):
         assert link in files, link
-    packs = []
-    for host in ("Doubao", "Codex"):
-        package = out / f"{NAME}-{host}-V1.0.zip"
-        packs.append(package)
-        members = files + (["agents/openai.yaml"] if host == "Codex" else [])
-        with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-            for path in members:
-                info = zipfile.ZipInfo(SLUG + "/" + path, date_time=(2026, 12, 21, 0, 0, 0))
-                info.compress_type = zipfile.ZIP_DEFLATED
-                info.external_attr = 0o100644 << 16
-                blob = read_bytes(path)
-                if path == "SKILL.md" and host == "Doubao":
-                    blob = md.replace(CODEX_NOTE, DOUBAO_NOTE).encode()
-                    assert blob != md.encode()
-                z.writestr(info, blob)
-        with zipfile.ZipFile(package) as z:
-            assert z.testzip() is None and len(z.namelist()) == len(members)
-    if packs_only:
-        return
-    gallery = out / f"{NAME}-Gallery.html"
-    dataset = dict(items=[items[i] for i in ORDER], palettes=encode(read_bytes("assets/palettes.html")),
-                   categories=[c for c, _ in CATEGORIES])
-    template = read_bytes("tools/gallery.template.html").decode()
-    assert template.count("@@DATA@@") == 1
-    gallery.write_bytes(template.replace("@@DATA@@",json.dumps(dataset, ensure_ascii=False, separators=(",",":")).replace("<",r"\u003c")).encode())
-    products = [*packs, gallery]
-    if (ROOT / "examples/checksums.json").exists():
-        sample = out / f"{NAME}-Examples.zip"
-        manifest = json.loads(read_bytes("examples/checksums.json"))
-        by_name = {r["file"]: r for r in manifest}
-        assert len(by_name) == len(manifest) == 8
-        with zipfile.ZipFile(sample, "w") as z:
-            def write_example(dest, source):
-                data = read_bytes(source)
-                if dest in by_name:
-                    assert hashlib.sha256(data).hexdigest() == by_name[dest]["sha256"], dest
-                info = zipfile.ZipInfo(dest, date_time=(2026, 12, 21, 0, 0, 0))
-                info.compress_type = zipfile.ZIP_DEFLATED
-                info.external_attr = 0o100644 << 16
-                z.writestr(info, data)
-            for host in ("doubao", "codex"):
-                for case in ("city", "coffee"):
-                    for suffix in ("html", "pptx"):
-                        dest = f"{host}/{case}.{suffix}"
-                        assert dest in by_name
-                        source = "examples/" + dest
-                        if case == "city":
-                            source = "assets/templates/L24/" + ("index.html" if suffix == "html" else "slides.pptx")
-                        write_example(dest, source)
-            for extra in ("prompts.txt", "checksums.json"):
-                write_example(extra, "examples/" + extra)
-        products.append(sample)
+    package = out / f"{NAME}-V1.0.zip"
+    with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for path in files:
+            info = zipfile.ZipInfo(SLUG + "/" + path, date_time=(2026, 12, 21, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, read_bytes(path))
+    with zipfile.ZipFile(package) as z:
+        assert z.testzip() is None and len(z.namelist()) == len(files)
+    products = [package]
+    if not packs_only:
+        gallery = out / f"{NAME}-Gallery.html"
+        dataset = dict(items=[items[i] for i in ORDER], palettes=encode(read_bytes("assets/palettes.html")),
+                       categories=[c for c, _ in CATEGORIES])
+        template = read_bytes("tools/gallery.template.html").decode()
+        assert template.count("@@DATA@@") == 1
+        gallery.write_bytes(template.replace("@@DATA@@", json.dumps(dataset, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")).encode())
+        products.append(gallery)
     checks = ''.join(hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.name + "\n" for f in products)
     (out / "SHA256SUMS.txt").write_bytes(checks.encode())
     print(checks, end="")
