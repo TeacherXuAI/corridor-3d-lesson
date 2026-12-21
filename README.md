@@ -10,7 +10,7 @@
 
 **[下载通用技能包](https://github.com/TeacherXuAI/slidecraft-3d-ppt/releases/download/v1.0/SlideCraft-3D-PPT-V1.0.zip) · [下载 7 套真实成品](https://github.com/TeacherXuAI/slidecraft-3d-ppt/releases/download/v1.0/SlideCraft-3D-PPT-Showcase.zip) · [效果展示](#效果展示) · [快速开始](#快速开始) · [问题反馈](https://github.com/TeacherXuAI/slidecraft-3d-ppt/issues)**
 
-![SlideCraft 3D-PPT 七套 35 页真实案例总览](docs/showcase/overview-7decks.jpg)
+![SlideCraft 3D-PPT 豆包原生七套 35 页走廊立体卡片总览](docs/showcase/overview-v5.jpg)
 
 ## 功能特性
 
@@ -52,12 +52,9 @@
 
 ![Skill 换题实测：自行车变速 3D 互动演示](docs/showcase/demo-bike.jpg)
 
-<details>
-<summary>展开查看：豆包原生走廊卡片版 7 套 35 页总览</summary>
+### 七套 35 页精修立体课堂总览
 
-![豆包原生 7 套 35 页走廊立体卡片总览](docs/showcase/overview-v5.jpg)
-
-</details>
+![SlideCraft 3D-PPT 七套 35 页精修案例总览](docs/showcase/overview-7decks.jpg)
 
 想在自己电脑上亲自点开拖一拖？直接下载 **[SlideCraft-3D-PPT-Showcase.zip](https://github.com/TeacherXuAI/slidecraft-3d-ppt/releases/download/v1.0/SlideCraft-3D-PPT-Showcase.zip)**（内含上述 7 套完整离线 HTML 演示文稿、1 套《自行车变速》实测案例及 35 张高清页面图），解压后用 Chrome 或 Edge 双击即可体验。
 
