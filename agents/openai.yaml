@@ -1,0 +1,4 @@
+interface:
+  display_name: "SlideCraft 3D-PPT"
+  short_description: "制作离线互动演示与可编辑 PPTX，支持套用、改编和新建。"
+  default_prompt: "用 $slidecraft-3d-ppt 给我一套市民服务厅排队的互动 PPT，附可编辑版"

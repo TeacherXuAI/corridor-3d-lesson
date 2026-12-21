@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlideCraft 3D-PPT · 离线模板馆</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18283a;background:#f7f8fa;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}button:focus-visible,input:focus-visible{outline:3px solid #497eed;outline-offset:4px}
+main{max-width:1200px;margin:auto;padding:0 38px 60px}header,nav,.tools,.row,footer,.brand,.filters{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:78px;border-bottom:1px solid #e1e5ea}.brand{font-weight:730;letter-spacing:-.35px}.mark{display:flex;transform:skew(-17deg);gap:3px}.mark i{width:9px;height:23px;background:#17438b;border-radius:2px}.mark i:nth-child(2){background:#79aef6}.mark i:last-child{background:#f47c53}
+.swatch{display:inline-block;background:linear-gradient(90deg,#075748 33%,#86ecd0 33% 67%,#ffce86 67%);width:34px;height:15px;border-radius:4px;vertical-align:-2px;margin-right:9px}
+h1{margin:38px 0 4px;font-size:clamp(28px,4.6vw,43px);font-weight:710;letter-spacing:-1px}p{margin:0;color:#546378}
+nav{margin:28px 0 22px;flex-wrap:wrap}.filters{flex-wrap:wrap;gap:6px;justify-content:start}
+.filters button,.tools button{padding:8px 14px;font-size:15px;border-radius:22px}.filters [aria-pressed=true],.tools button:last-child{background:#162c4a;color:white}
+.filters [aria-pressed=false]:hover,.tools button:first-child:hover{background:#e5ebf3}input{padding:8px 17px;border:1px solid #d4dce7;background:white;border-radius:28px;max-width:100%;font-size:15px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}.tile{text-align:left;display:block;width:100%}.tile img{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;box-shadow:0 2px 8px #1226470b;transition:transform .23s,box-shadow .23s}
+.tile:hover img{transform:translateY(-3px);box-shadow:0 8px 20px #15395d17}.row{font-size:16px;padding:12px 2px 0;justify-content:start;gap:10px}.row small{font:13px ui-monospace,monospace;color:#64748b}.row span{margin-left:auto;color:#4b5f7c;font-size:14px}
+footer{border-top:1px solid #d9e0e7;margin-top:34px;padding-top:16px;font-size:14px;color:#52637a}
+dialog{max-width:none;max-height:none;width:100vw;height:100dvh;border:none;padding:0;overflow:hidden;background:#172941;color:#162c4a}dialog[open]{display:flex;flex-direction:column}.tools{background:#fff;flex-wrap:wrap;padding:10px 3%;gap:4px}.tools b{flex:1;margin-left:12px}.tools button{background:#eef2f6}
+iframe{width:100%;flex:1;border:none;display:block}
+@media(max-width:920px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:0 20px 35px}}
+@media(max-width:620px){#grid{grid-template-columns:1fr}.tools b{display:none}.tools button,.filters button{font-size:14px;padding:7px 11px}.brand,header button{font-size:14px}.brand{gap:8px}header{height:64px}p{font-size:15px}h1{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.tile img{transition:none}}
+</style></head><body>
+<main><header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>SlideCraft 3D-PPT</div><button id="colors"><span class="swatch"></span>12 组配色</button></header>
+<h1>挑一套，试着讲一遍</h1><p>点封面试播五页演示。第 2 页可以拖动模型，第 4 页可以改参数。喜欢哪一套，就保存哪一套。</p>
+<nav><div class="filters"></div><input aria-label="搜索模板" type="search" placeholder="搜索主题或编号"></nav>
+<div id="grid"></div><footer><span id="total" aria-live="polite"></span><span>徐老师 AI　/　V1.0</span></footer></main>
+<dialog aria-label="试播"><div class="tools"><button id="close">← 返回</button><b></b><button id="html">保存 HTML</button><button id="ppt">保存 PPTX</button></div>
+<iframe title="互动放映" sandbox="allow-scripts allow-modals" allow="fullscreen; clipboard-write" allowfullscreen></iframe></dialog>
+<script>
+const data=@@DATA@@;
+const $=x=>document.querySelector(x),grid=$('#grid'),viewer=$('dialog'),frame=$('iframe'),search=$('input')
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+let group='全部',selected
+for(let name of ['全部',...data.categories]){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{group=name;render()};$('.filters').append(b)
+}
+function render(){
+ document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)))
+ grid.replaceChildren()
+ const q=search.value.trim().toLowerCase()
+ const options=data.items.filter(d=>(group==='全部'||d.category===group)&&[d.key,d.name,d.title,d.demo,d.category].join(' ').toLowerCase().includes(q))
+ for(const item of options){
+  const b=document.createElement('button');b.className='tile';b.innerHTML='<img alt=""><div class="row"><small></small><b></b><span>试播 ↗</span></div>'
+  b.querySelector('img').src='data:image/jpeg;base64,'+item.image;b.querySelector('small').textContent=item.key;b.querySelector('b').textContent=item.name;b.onclick=()=>openItem(item);grid.append(b)
+ }
+ $('#total').textContent=options.length+' / 24 套模板'
+ if(!options.length){const reset=document.createElement('button');reset.textContent='没有匹配的模板，点此清除筛选';reset.onclick=()=>{search.value='';group='全部';render()};grid.append(reset)}
+}
+function openItem(item){
+ selected=item;$('.tools b').textContent=item.name;$('#ppt').hidden=!item.ppt
+ frame.srcdoc=new TextDecoder().decode(bytes(item.deck));viewer.showModal();frame.focus()
+}
+function save(ppt){
+ const blob=new Blob([bytes(ppt?selected.ppt:selected.deck)],{type:ppt?'application/vnd.openxmlformats-officedocument.presentationml.presentation':'text/html;charset=utf-8'})
+ const a=document.createElement('a');a.download=selected.key+'-'+selected.name+(ppt?'.pptx':'.html');a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('#colors').onclick=()=>openItem({name:'12 组配色 · 按 S 展开色带',key:'SlideCraft',deck:data.palettes})
+$('#html').onclick=()=>save(false);$('#ppt').onclick=()=>save(true);$('#close').onclick=()=>viewer.close()
+viewer.onclose=()=>{frame.removeAttribute('srcdoc');selected=null};search.oninput=render;render()
+</script></body></html>
