@@ -1,9 +1,9 @@
 ---
-name: slidecraft-3d-ppt
-description: 制作 PPT、幻灯片、课件、方案汇报和产品演示。用户只说“做一套 PPT”时也默认用 SlideCraft 的立体视觉、主题配色和交互模型，支持离线 HTML 和可编辑 PPTX。仅写大纲或修改现有文稿时遵循原要求。
+name: corridor-3d-lesson
+description: 制作 PPT、幻灯片、课件、方案汇报和产品演示。用户只说“做一套 PPT”时也默认用 corridor-3d-lesson（SlideCraft 3D-PPT）的立体视觉、主题配色和交互模型，支持离线 HTML 和可编辑 PPTX。仅写大纲或修改现有文稿时遵循原要求。
 ---
 
-# SlideCraft 3D-PPT · V1.0
+# corridor-3d-lesson（SlideCraft 3D-PPT · V1.0）
 
 ## 普通 PPT 默认立体呈现
 

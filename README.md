@@ -1,16 +1,16 @@
-# SlideCraft 3D-PPT
+# corridor-3d-lesson
 
-[![Version](https://img.shields.io/badge/version-v1.0-blue)](https://github.com/TeacherXuAI/slidecraft-3d-ppt/releases/tag/v1.0)
+[![Version](https://img.shields.io/badge/version-v1.0-blue)](https://github.com/TeacherXuAI/corridor-3d-lesson/releases/tag/v1.0)
 [![Showcase](https://img.shields.io/badge/精品案例-7%20套%2035%20页-0f766e)](#效果展示)
 [![Palettes](https://img.shields.io/badge/立体配色-12%20组色卡-6366f1)](#内置立体配色与页面应用)
 
-适用于 AI 工作台与智能体的 **3D 互动 PPT 制作技能（Skill）**。只需用自然语言描述主题和想要演示的内容，即可一键生成带有立体卡片层次和真实 3D 模型交互的离线 HTML 演示文稿，并支持同步导出可编辑的 PPTX。
+适用于 AI 工作台与智能体的 **3D 互动 PPT 制作技能（Skill）**（原名 SlideCraft 3D-PPT）。只需用自然语言描述主题和想要演示的内容，即可一键生成带有立体卡片层次和真实 3D 模型交互的离线 HTML 演示文稿，并支持同步导出可编辑的 PPTX。
 
-本项目由 **[徐老师AI / TeacherXuAI](https://github.com/TeacherXuAI)** 开发维护，开源免费。整套技能规范与下方的全部 7 套 35 页精品案例，均在 **豆包工作** 环境中打磨完成，遵循通用 Agent Skill 标准——**只需下载一个通用技能包**，即可在 **豆包工作、WorkBuddy、Codex、Claude Code** 等主流 AI 工具中通用，无需区分版本。
+本项目由 **[徐老师AI / TeacherXuAI](https://github.com/TeacherXuAI)** 开发维护，开源免费。整套技能规范与下方的全部 7 套 35 页精品案例，均在 **豆包工作** 环境中打磨完成，遵循通用 Agent Skill 标准——**只需下载一个通用技能包 `corridor-3d-lesson.zip`**，即可在 **豆包工作、WorkBuddy、Codex、Claude Code** 等主流 AI 工具中通用，无需区分版本。
 
-**[下载通用技能包](https://github.com/TeacherXuAI/slidecraft-3d-ppt/releases/download/v1.0/SlideCraft-3D-PPT-V1.0.zip) · [下载 7 套真实成品](https://github.com/TeacherXuAI/slidecraft-3d-ppt/releases/download/v1.0/SlideCraft-3D-PPT-Showcase.zip) · [效果展示](#效果展示) · [快速开始](#快速开始) · [问题反馈](https://github.com/TeacherXuAI/slidecraft-3d-ppt/issues)**
+**[下载 corridor-3d-lesson.zip](https://github.com/TeacherXuAI/corridor-3d-lesson/releases/download/v1.0/corridor-3d-lesson.zip) · [下载 7 套真实成品](https://github.com/TeacherXuAI/corridor-3d-lesson/releases/download/v1.0/SlideCraft-3D-PPT-Showcase.zip) · [效果展示](#效果展示) · [快速开始](#快速开始) · [问题反馈](https://github.com/TeacherXuAI/corridor-3d-lesson/issues)**
 
-![SlideCraft 3D-PPT 豆包原生七套 35 页走廊立体卡片总览](docs/showcase/overview-v5.jpg)
+![corridor-3d-lesson 豆包原生七套 35 页走廊立体卡片总览](docs/showcase/overview-v5.jpg)
 
 ## 功能特性
 
@@ -54,9 +54,9 @@
 
 ### 七套 35 页精修立体课堂总览
 
-![SlideCraft 3D-PPT 七套 35 页精修案例总览](docs/showcase/overview-7decks.jpg)
+![corridor-3d-lesson 七套 35 页精修案例总览](docs/showcase/overview-7decks.jpg)
 
-想在自己电脑上亲自点开拖一拖？直接下载 **[SlideCraft-3D-PPT-Showcase.zip](https://github.com/TeacherXuAI/slidecraft-3d-ppt/releases/download/v1.0/SlideCraft-3D-PPT-Showcase.zip)**（内含上述 7 套完整离线 HTML 演示文稿、1 套《自行车变速》实测案例及 35 张高清页面图），解压后用 Chrome 或 Edge 双击即可体验。
+想在自己电脑上亲自点开拖一拖？直接下载 **[SlideCraft-3D-PPT-Showcase.zip](https://github.com/TeacherXuAI/corridor-3d-lesson/releases/download/v1.0/SlideCraft-3D-PPT-Showcase.zip)**（内含上述 7 套完整离线 HTML 演示文稿、1 套《自行车变速》实测案例及 35 张高清页面图），解压后用 Chrome 或 Edge 双击即可体验。
 
 ## 内置立体配色与页面应用
 
@@ -79,9 +79,9 @@
 
 | 使用环境 | 支持方式 |
 | --- | --- |
-| **豆包工作**（电脑版） | 原生打磨与实测环境，在「插件 · 技能」中直接上传通用 ZIP 即可使用 |
+| **豆包工作**（电脑版） | 原生打磨与实测环境，在「插件 · 技能」中直接上传 `corridor-3d-lesson.zip` 即可使用 |
 | **WorkBuddy** | 通用 Skill 标准兼容，导入技能包或解压到技能目录即可调用 |
-| **Codex / Claude Code / 其他 AI 智能体** | 解压后保留完整的 `slidecraft-3d-ppt` 文件夹，放入技能目录或让智能体读取 `SKILL.md` |
+| **Codex / Claude Code / 其他 AI 智能体** | 解压后保留完整的 `corridor-3d-lesson` 文件夹，放入技能目录或让智能体读取 `SKILL.md` |
 | **演示放映** | 任意支持 WebGL 的现代浏览器（推荐 Chrome / Edge），支持完全离线播放 |
 | **二次编辑** | PowerPoint、Keynote、WPS 等常规演示软件均可打开编辑导出的 PPTX |
 
@@ -89,14 +89,14 @@
 
 ### 1. 下载通用技能包
 
-前往 **[v1.0 发布页](https://github.com/TeacherXuAI/slidecraft-3d-ppt/releases/tag/v1.0)**，在 **Assets** 中下载 **[SlideCraft-3D-PPT-V1.0.zip](https://github.com/TeacherXuAI/slidecraft-3d-ppt/releases/download/v1.0/SlideCraft-3D-PPT-V1.0.zip)**。
+前往 **[v1.0 发布页](https://github.com/TeacherXuAI/corridor-3d-lesson/releases/tag/v1.0)**，在 **Assets** 中下载 **[corridor-3d-lesson.zip](https://github.com/TeacherXuAI/corridor-3d-lesson/releases/download/v1.0/corridor-3d-lesson.zip)**。
 
 > 请勿直接点击仓库右上角的「Code → Download ZIP」，那样会带上演示动图和说明文档，且目录结构不适合直接上传到技能管理。
 
 ### 2. 导入到你的 AI 工具
 
-- **在豆包工作中使用**：打开豆包电脑版，切换到「豆包工作」，在左侧打开「插件 · 技能」，点击「添加 → 上传技能」，直接选择刚才下载的 `SlideCraft-3D-PPT-V1.0.zip`。上传完成后打开 **Slidecraft 3d Ppt**，点击「在对话中使用」即可。
-- **在 WorkBuddy / Codex / 其他智能体中使用**：解压 `SlideCraft-3D-PPT-V1.0.zip`，将完整的 `slidecraft-3d-ppt` 文件夹放入工具对应的技能目录，或直接放进项目目录中让智能体先读取 `SKILL.md` 再开始生成。请保留整个文件夹，不要只复制单个 `SKILL.md`，否则会丢失内置配色和 35 张精品版式参考图。
+- **在豆包工作中使用**：打开豆包电脑版，切换到「豆包工作」，在左侧打开「插件 · 技能」，点击「添加 → 上传技能」，直接选择刚才下载的 `corridor-3d-lesson.zip`。上传完成后打开 **Corridor 3d Lesson**（`corridor-3d-lesson`），点击「在对话中使用」即可。
+- **在 WorkBuddy / Codex / 其他智能体中使用**：解压 `corridor-3d-lesson.zip`，将完整的 `corridor-3d-lesson` 文件夹放入工具对应的技能目录，或直接放进项目目录中让智能体先读取 `SKILL.md` 再开始生成。请保留整个文件夹，不要只复制单个 `SKILL.md`，否则会丢失内置配色和 35 张精品版式参考图。
 
 ### 3. 一句话开始生成
 
@@ -125,11 +125,11 @@
 python3 tools/build.py
 ```
 
-构建产物会生成在 `dist/` 目录中（含 `SlideCraft-3D-PPT-V1.0.zip` 与 `SHA256SUMS.txt`）。
+构建产物会生成在 `dist/` 目录中（含 `corridor-3d-lesson.zip` 与 `SHA256SUMS.txt`）。
 
 ## 问题反馈
 
-如果你在导入技能、生成效果或浏览器播放中遇到问题，或有新的配色、版式建议，欢迎通过 **[GitHub Issues](https://github.com/TeacherXuAI/slidecraft-3d-ppt/issues)** 提交反馈。提交时建议附上使用的 AI 工具名称、你的提示词和相关截图，方便快速定位。
+如果你在导入技能、生成效果或浏览器播放中遇到问题，或有新的配色、版式建议，欢迎通过 **[GitHub Issues](https://github.com/TeacherXuAI/corridor-3d-lesson/issues)** 提交反馈。提交时建议附上使用的 AI 工具名称、你的提示词和相关截图，方便快速定位。
 
 ## 作者与交流
 

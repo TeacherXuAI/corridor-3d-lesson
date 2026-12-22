@@ -6,8 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SLUG = "slidecraft-3d-ppt"
-NAME = "SlideCraft-3D-PPT"
+SLUG = "corridor-3d-lesson"
 
 
 def read_bytes(name):
@@ -39,7 +38,7 @@ def build(out):
         if not link.startswith("http"):
             assert link in files, f"Broken link in SKILL.md: {link}"
 
-    package = out / f"{NAME}-V1.0.zip"
+    package = out / f"{SLUG}.zip"
     with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for path in files:
             info = zipfile.ZipInfo(SLUG + "/" + path, date_time=(2026, 12, 22, 0, 0, 0))

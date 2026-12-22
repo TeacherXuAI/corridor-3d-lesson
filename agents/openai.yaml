@@ -1,4 +1,4 @@
 interface:
-  display_name: "SlideCraft 3D-PPT"
+  display_name: "corridor-3d-lesson"
   short_description: "一句话生成可交互 3D 立体 PPT（离线 HTML）与可编辑 PPTX，内置 12 组立体配色与 35 张精品版式参考。"
-  default_prompt: "用 $slidecraft-3d-ppt 做一套关于太阳系深空探测的 3D 互动 PPT，带可拖拽 3D 模型和可编辑 PPTX。"
+  default_prompt: "用 $corridor-3d-lesson 做一套关于太阳系深空探测的 3D 互动 PPT，带可拖拽 3D 模型和可编辑 PPTX。"
