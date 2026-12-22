@@ -21,7 +21,12 @@ def build(out):
     out.mkdir(parents=True, exist_ok=True)
     md = read_bytes("SKILL.md").decode()
     assert md.startswith("---\nname: " + SLUG + "\n")
-    files = ["SKILL.md", "assets/palettes.html"]
+    files = [
+        "SKILL.md",
+        "assets/palettes.html",
+        "assets/themes.css",
+        "scripts/inspect.js",
+    ]
     files.extend(
         sorted(
             "references/" + p.name
@@ -29,14 +34,15 @@ def build(out):
             if not p.name.startswith(".")
         )
     )
-    assert len(files) == len(set(files)) == 48, f"Expected 48 files, got {len(files)}"
+    assert len(files) == len(set(files)) == 50, f"Expected 50 files, got {len(files)}"
     for link in re.findall(r"\]\(([^)]+)\)", md):
-        assert link in files, f"Broken link in SKILL.md: {link}"
+        if not link.startswith("http"):
+            assert link in files, f"Broken link in SKILL.md: {link}"
 
     package = out / f"{NAME}-V1.0.zip"
     with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for path in files:
-            info = zipfile.ZipInfo(SLUG + "/" + path, date_time=(2026, 12, 21, 0, 0, 0))
+            info = zipfile.ZipInfo(SLUG + "/" + path, date_time=(2026, 12, 22, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             z.writestr(info, read_bytes(path))
